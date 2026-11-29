@@ -27,6 +27,7 @@ interface TiptapEditorProps {
   onChange: (value: { json: unknown; html: string }) => void;
   placeholder?: string;
   embedded?: boolean;
+  minHeightClassName?: string;
 }
 
 interface ToolbarItem {
@@ -42,6 +43,7 @@ export function TiptapEditor({
   onChange,
   placeholder = "Mulai menulis catatan di sini... (gunakan # untuk heading, - untuk list, > untuk quote)",
   embedded = false,
+  minHeightClassName = "min-h-[460px]",
 }: TiptapEditorProps) {
   const hydratedRef = useRef(false);
 
@@ -60,8 +62,10 @@ export function TiptapEditor({
     content: (initialContent as Content) ?? "",
     editorProps: {
       attributes: {
-        class:
-          "prose prose-neutral max-w-none min-h-[460px] focus:outline-none prose-headings:font-semibold prose-headings:tracking-tight prose-code:font-mono prose-code:text-sm prose-pre:bg-neutral-900 prose-pre:text-neutral-100",
+        class: cn(
+          "prose prose-neutral max-w-none focus:outline-none prose-headings:font-semibold prose-headings:tracking-tight prose-code:font-mono prose-code:text-sm prose-pre:bg-neutral-900 prose-pre:text-neutral-100",
+          minHeightClassName
+        ),
       },
     },
     onUpdate: ({ editor: currentEditor }) => {

@@ -20,6 +20,7 @@ function mapLiveProjects(items: Project[]): PortfolioProject[] {
     period: String(new Date(item.createdAt).getFullYear()),
     category: item.featured ? "personal" : "work",
     description: item.description,
+    contentHtml: item.contentHtml ?? null,
     techStack: item.techStack,
     links: item.links ?? [],
     images: item.images ?? [],

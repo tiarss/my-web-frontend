@@ -1,11 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Eye, PenLine, Save } from "lucide-react";
+import { ArrowLeft, ExternalLink, Eye, PenLine, Save } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/helpers/cn";
+import { countWords } from "@/helpers/reading-time";
 import { slugify } from "@/helpers/slug";
 import type { ProjectLink } from "@/types/api";
 import {
@@ -20,6 +22,16 @@ import {
   type ProjectLinkDraft,
 } from "@/views/cms/project-editor/partials/project-links-field";
 import { ProjectCard } from "@/components/item/project/project-card";
+
+const TiptapEditor = dynamic(
+  () => import("@/components/editor/tiptap-editor").then((m) => m.TiptapEditor),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="min-h-[280px] rounded-xl border border-border bg-card p-6 animate-pulse" />
+    ),
+  }
+);
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -61,6 +73,11 @@ export function CmsProjectEditorView({
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
   const [description, setDescription] = useState("");
+  const [contentJson, setContentJson] = useState<unknown>({
+    type: "doc",
+    content: [],
+  });
+  const [contentHtml, setContentHtml] = useState("");
   const [techInput, setTechInput] = useState("");
   const [links, setLinks] = useState<ProjectLinkDraft[]>([]);
   const [images, setImages] = useState<string[]>([]);
@@ -76,6 +93,10 @@ export function CmsProjectEditorView({
     setSlug(existingProject.slug);
     setSlugTouched(true);
     setDescription(existingProject.description);
+    setContentJson(
+      existingProject.contentJson ?? { type: "doc", content: [] }
+    );
+    setContentHtml(existingProject.contentHtml ?? "");
     setTechInput(existingProject.techStack.join(", "));
     setLinks(
       (existingProject.links ?? []).map((item) =>
@@ -158,10 +179,14 @@ export function CmsProjectEditorView({
       }
     }
 
+    const hasCaseStudy = countWords(contentHtml) > 0;
+
     const payload = {
       title: title.trim(),
       slug: slug.trim(),
       description: description.trim(),
+      contentJson: hasCaseStudy ? contentJson : null,
+      contentHtml: hasCaseStudy ? contentHtml : null,
       techStack: parsedTechStack,
       links: nonEmptyLinks,
       images,
@@ -199,6 +224,7 @@ export function CmsProjectEditorView({
   }
 
   const isSaving = createProject.isPending || updateProject.isPending;
+  const caseStudyWords = countWords(contentHtml);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -243,7 +269,16 @@ export function CmsProjectEditorView({
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
+          {mode === "edit" && published && slug && (
+            <Link href={`/projects/${slug}`} target="_blank">
+              <Button type="button" variant="outline" size="sm">
+                Lihat Halaman
+                <ExternalLink className="h-3.5 w-3.5" />
+              </Button>
+            </Link>
+          )}
+
           <div className="flex items-center gap-2">
             <Switch
               id="project-published-top"
@@ -288,15 +323,48 @@ export function CmsProjectEditorView({
 
               <CardContent className="p-6 space-y-6">
                 <div className="space-y-1.5">
-                  <Label htmlFor="project-description">Deskripsi</Label>
+                  <Label htmlFor="project-description">
+                    Ringkasan Singkat (untuk kartu &amp; SEO)
+                  </Label>
                   <Textarea
                     id="project-description"
                     required
-                    rows={6}
-                    placeholder="Jelaskan masalah yang diselesaikan, peranmu, arsitektur, dan dampaknya..."
+                    rows={3}
+                    placeholder="Ringkasan 1-3 kalimat mengenai project dan tujuannya..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                   />
+                  <p className="text-[11px] text-muted-foreground">
+                    Tampil di kartu portofolio beranda. Penjelasan detail &amp;
+                    terformat ditulis di editor di bawah.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <Label>Detail &amp; Case Study (opsional)</Label>
+                      <p className="text-[11px] text-muted-foreground">
+                        Tampil di halaman /projects/{slug || "nama-project"}{" "}
+                        dengan format heading, list, bold, dan kode.
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground shrink-0">
+                      {caseStudyWords} kata
+                    </span>
+                  </div>
+
+                  {initialized && (
+                    <TiptapEditor
+                      initialContent={contentJson}
+                      minHeightClassName="min-h-[280px]"
+                      placeholder="Tulis fitur utama, peranmu, arsitektur, dan dampak project... (gunakan # untuk heading, - untuk list)"
+                      onChange={({ json, html }) => {
+                        setContentJson(json);
+                        setContentHtml(html);
+                      }}
+                    />
+                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -336,29 +404,60 @@ export function CmsProjectEditorView({
               </CardContent>
             </Card>
           ) : (
-            <div className="space-y-3">
-              <p className="font-mono text-xs text-muted-foreground">
-                Preview tampilan kartu di halaman publik:
-              </p>
-              <ProjectCard
-                project={{
-                  id: projectId ?? 0,
-                  number: "01",
-                  title: title || "Nama Project",
-                  slug: slug || "nama-project",
-                  tagline: "",
-                  context: featured ? "Featured Project" : "Portfolio Project",
-                  period: String(new Date().getFullYear()),
-                  category: featured ? "personal" : "work",
-                  description:
-                    description ||
-                    "Deskripsi project akan tampil di bagian ini.",
-                  techStack: parsedTechStack,
-                  links: previewLinks,
-                  images,
-                  featured,
-                }}
-              />
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-muted-foreground">
+                  Preview tampilan kartu di beranda:
+                </p>
+                <ProjectCard
+                  project={{
+                    id: projectId ?? 0,
+                    number: "01",
+                    title: title || "Nama Project",
+                    slug: slug || "nama-project",
+                    tagline: "",
+                    context: featured ? "Featured Project" : "Portfolio Project",
+                    period: String(new Date().getFullYear()),
+                    category: featured ? "personal" : "work",
+                    description:
+                      description ||
+                      "Ringkasan project akan tampil di bagian ini.",
+                    contentHtml: caseStudyWords > 0 ? contentHtml : null,
+                    techStack: parsedTechStack,
+                    links: previewLinks,
+                    images,
+                    featured,
+                  }}
+                />
+              </div>
+
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-muted-foreground">
+                  Preview halaman detail (/projects/{slug || "nama-project"}):
+                </p>
+                <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-6">
+                  <div className="space-y-2 border-b border-border pb-5">
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                      {title || "Nama Project"}
+                    </h2>
+                    <p className="text-sm sm:text-base leading-relaxed text-muted-foreground whitespace-pre-line">
+                      {description ||
+                        "Ringkasan project akan tampil di bagian ini."}
+                    </p>
+                  </div>
+
+                  {caseStudyWords > 0 ? (
+                    <article
+                      className="prose prose-neutral prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary prose-code:font-mono prose-code:text-sm prose-pre:bg-neutral-900 prose-pre:text-neutral-100"
+                      dangerouslySetInnerHTML={{ __html: contentHtml }}
+                    />
+                  ) : (
+                    <p className="text-sm text-muted-foreground">
+                      Belum ada konten detail / case study yang ditulis.
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -472,6 +571,12 @@ export function CmsProjectEditorView({
                   <span className="text-muted-foreground">Links</span>
                   <span className="font-mono text-foreground">
                     {previewLinks.length} link
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Case Study</span>
+                  <span className="font-mono text-foreground">
+                    {caseStudyWords} kata
                   </span>
                 </div>
               </div>

@@ -53,7 +53,8 @@ export function PublicHeader() {
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
           {NAV_ITEMS.map((item) => {
             const active =
-              item.href === "/blog" && pathname.startsWith("/blog");
+              (item.href === "/blog" && pathname.startsWith("/blog")) ||
+              (item.href === "/#portfolio" && pathname.startsWith("/projects"));
             return (
               <Link
                 key={item.href}
@@ -107,7 +108,8 @@ export function PublicHeader() {
           <nav className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => {
               const active =
-                item.href === "/blog" && pathname.startsWith("/blog");
+                (item.href === "/blog" && pathname.startsWith("/blog")) ||
+                (item.href === "/#portfolio" && pathname.startsWith("/projects"));
               return (
                 <Link
                   key={item.href}

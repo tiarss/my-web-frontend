@@ -5,6 +5,8 @@ export interface CreateProjectPayload {
   title: string;
   slug: string;
   description: string;
+  contentJson?: unknown | null;
+  contentHtml?: string | null;
   techStack?: string[];
   links?: ProjectLink[];
   images?: string[];
@@ -19,6 +21,11 @@ export const projectsService = {
   async getPublic(featured?: boolean, fetchOptions: ApiRequestInit = {}) {
     const qs = featured !== undefined ? `?featured=${String(featured)}` : "";
     const res = await apiRequest<Project[]>(`/projects${qs}`, fetchOptions);
+    return res.data;
+  },
+
+  async getBySlug(slug: string, fetchOptions: ApiRequestInit = {}) {
+    const res = await apiRequest<Project>(`/projects/${slug}`, fetchOptions);
     return res.data;
   },
 

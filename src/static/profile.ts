@@ -20,6 +20,7 @@ export interface PortfolioProject {
   period: string;
   category: "personal" | "work";
   description: string;
+  contentHtml?: string | null;
   techStack: string[];
   links: ProjectLink[];
   images?: string[];

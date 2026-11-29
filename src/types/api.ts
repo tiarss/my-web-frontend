@@ -41,6 +41,8 @@ export interface Project {
   title: string;
   slug: string;
   description: string;
+  contentJson?: unknown | null;
+  contentHtml?: string | null;
   techStack: string[];
   links: ProjectLink[];
   images: string[];

@@ -1,0 +1,52 @@
+// Singleton API response types matching cms-api.tiarlab.com
+
+export interface ApiResponse<T> {
+  success: boolean;
+  message: string;
+  data: T;
+  errors?: unknown;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface PaginatedData<T> {
+  items: T[];
+  meta: PaginationMeta;
+}
+
+export interface Post {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  contentJson?: unknown;
+  contentHtml?: string;
+  published: boolean;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface Project {
+  id: number;
+  title: string;
+  slug: string;
+  description: string;
+  techStack: string[];
+  repoUrl: string | null;
+  liveUrl: string | null;
+  featured: boolean;
+  published: boolean;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AuthUser {
+  user_id: number;
+  email: string;
+}

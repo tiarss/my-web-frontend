@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ExternalLink, Pencil, Plus, Search, Trash2 } from "lucide-react";
@@ -140,46 +141,65 @@ export function CmsProjectsView() {
                   key={project.id}
                   className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between"
                 >
-                  <div className="min-w-0 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Link
-                        href={`/cms/projects/${project.id}`}
-                        className="text-sm font-semibold text-foreground hover:text-primary transition-colors"
-                      >
-                        {project.title}
-                      </Link>
-                      <Badge variant={project.published ? "accent" : "secondary"}>
-                        {project.published ? "Published" : "Draft"}
-                      </Badge>
-                      {project.featured && (
-                        <Badge variant="outline">Featured</Badge>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-muted-foreground hover:text-primary"
-                          title="Buka live URL"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                    </div>
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    {project.images?.[0] && (
+                      <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-border bg-secondary">
+                        <Image
+                          src={project.images[0]}
+                          alt={project.title}
+                          fill
+                          unoptimized
+                          className="object-cover"
+                        />
+                        {project.images.length > 1 && (
+                          <span className="absolute bottom-1 right-1 rounded bg-black/70 px-1 py-0.5 font-mono text-[10px] leading-none text-white">
+                            +{project.images.length - 1}
+                          </span>
+                        )}
+                      </div>
+                    )}
 
-                    <p className="text-xs text-muted-foreground line-clamp-1">
-                      {project.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1">
-                      {project.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                    <div className="min-w-0 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/cms/projects/${project.id}`}
+                          className="text-sm font-semibold text-foreground hover:text-primary transition-colors"
                         >
-                          {tech}
-                        </span>
-                      ))}
+                          {project.title}
+                        </Link>
+                        <Badge variant={project.published ? "accent" : "secondary"}>
+                          {project.published ? "Published" : "Draft"}
+                        </Badge>
+                        {project.featured && (
+                          <Badge variant="outline">Featured</Badge>
+                        )}
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-muted-foreground hover:text-primary"
+                            title="Buka live URL"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+
+                      <p className="text-xs text-muted-foreground line-clamp-1">
+                        {project.description}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1">
+                        {project.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 

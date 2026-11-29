@@ -21,6 +21,7 @@ export interface PortfolioProject {
   techStack: string[];
   liveUrl: string | null;
   repoUrl: string | null;
+  images?: string[];
   featured: boolean;
 }
 

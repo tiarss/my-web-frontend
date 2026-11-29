@@ -23,6 +23,7 @@ function mapLiveProjects(items: Project[]): PortfolioProject[] {
     techStack: item.techStack,
     liveUrl: item.liveUrl,
     repoUrl: item.repoUrl,
+    images: item.images ?? [],
     featured: item.featured,
   }));
 }

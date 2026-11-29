@@ -8,6 +8,7 @@ export interface CreateProjectPayload {
   techStack?: string[];
   repoUrl?: string;
   liveUrl?: string;
+  images?: string[];
   featured?: boolean;
   published?: boolean;
   sortOrder?: number;

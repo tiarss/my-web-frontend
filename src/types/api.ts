@@ -39,11 +39,21 @@ export interface Project {
   techStack: string[];
   repoUrl: string | null;
   liveUrl: string | null;
+  images: string[];
   featured: boolean;
   published: boolean;
   sortOrder: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export type UploadFolder = "projects" | "posts";
+
+export interface UploadedImage {
+  url: string;
+  path: string;
+  size: number;
+  mimeType: "image/webp";
 }
 
 export interface AuthUser {

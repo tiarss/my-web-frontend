@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Eye, PenLine, Save } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/helpers/cn";
@@ -12,6 +12,8 @@ import {
   useCreateProject,
   useUpdateProject,
 } from "@/views/cms/hooks/use-cms-projects";
+import { useDeleteUploadedImage } from "@/views/cms/hooks/use-cms-uploads";
+import { ProjectImagesField } from "@/views/cms/project-editor/partials/project-images-field";
 import { ProjectCard } from "@/components/item/project/project-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,6 +40,8 @@ export function CmsProjectEditorView({
 
   const createProject = useCreateProject();
   const updateProject = useUpdateProject();
+  const deleteUploadedImage = useDeleteUploadedImage();
+  const sessionUploadedRef = useRef<Set<string>>(new Set());
 
   const [tab, setTab] = useState<"edit" | "preview">("edit");
   const [title, setTitle] = useState("");
@@ -47,6 +51,8 @@ export function CmsProjectEditorView({
   const [techInput, setTechInput] = useState("");
   const [liveUrl, setLiveUrl] = useState("");
   const [repoUrl, setRepoUrl] = useState("");
+  const [images, setImages] = useState<string[]>([]);
+  const [isUploadingImages, setIsUploadingImages] = useState(false);
   const [sortOrder, setSortOrder] = useState("0");
   const [featured, setFeatured] = useState(false);
   const [published, setPublished] = useState(false);
@@ -61,6 +67,7 @@ export function CmsProjectEditorView({
     setTechInput(existingProject.techStack.join(", "));
     setLiveUrl(existingProject.liveUrl ?? "");
     setRepoUrl(existingProject.repoUrl ?? "");
+    setImages(existingProject.images ?? []);
     setSortOrder(String(existingProject.sortOrder ?? 0));
     setFeatured(existingProject.featured);
     setPublished(existingProject.published);
@@ -79,8 +86,28 @@ export function CmsProjectEditorView({
     }
   }
 
+  function handleTrackUploadedUrls(urls: string[]) {
+    for (const url of urls) {
+      sessionUploadedRef.current.add(url);
+    }
+  }
+
+  function handleRemoveImage(url: string) {
+    setImages((prev) => prev.filter((item) => item !== url));
+
+    if (sessionUploadedRef.current.has(url)) {
+      sessionUploadedRef.current.delete(url);
+      deleteUploadedImage.mutate(url);
+    }
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+
+    if (isUploadingImages) {
+      toast.error("Tunggu proses upload gambar selesai terlebih dahulu");
+      return;
+    }
 
     if (title.trim().length < 2) {
       toast.error("Nama project minimal 2 karakter");
@@ -102,6 +129,7 @@ export function CmsProjectEditorView({
       techStack: parsedTechStack,
       liveUrl: liveUrl.trim() || undefined,
       repoUrl: repoUrl.trim() || undefined,
+      images,
       sortOrder: Number(sortOrder) || 0,
       featured,
       published,
@@ -110,11 +138,19 @@ export function CmsProjectEditorView({
     if (mode === "create") {
       createProject.mutate(payload, {
         onSuccess: (created) => {
+          sessionUploadedRef.current.clear();
           router.replace(`/cms/projects/${created.id}`);
         },
       });
     } else if (projectId) {
-      updateProject.mutate({ id: projectId, payload });
+      updateProject.mutate(
+        { id: projectId, payload },
+        {
+          onSuccess: () => {
+            sessionUploadedRef.current.clear();
+          },
+        }
+      );
     }
   }
 
@@ -184,7 +220,7 @@ export function CmsProjectEditorView({
             </Label>
           </div>
 
-          <Button type="submit" size="sm" disabled={isSaving}>
+          <Button type="submit" size="sm" disabled={isSaving || isUploadingImages}>
             <Save className="h-4 w-4" />
             {isSaving
               ? "Menyimpan..."
@@ -272,6 +308,16 @@ export function CmsProjectEditorView({
                     />
                   </div>
                 </div>
+
+                <Separator />
+
+                <ProjectImagesField
+                  images={images}
+                  onChange={setImages}
+                  onUploadedUrls={handleTrackUploadedUrls}
+                  onRemoveUrl={handleRemoveImage}
+                  onUploadingChange={setIsUploadingImages}
+                />
               </CardContent>
             </Card>
           ) : (
@@ -295,6 +341,7 @@ export function CmsProjectEditorView({
                   techStack: parsedTechStack,
                   liveUrl: liveUrl.trim() || null,
                   repoUrl: repoUrl.trim() || null,
+                  images,
                   featured,
                 }}
               />
@@ -399,6 +446,12 @@ export function CmsProjectEditorView({
                   <span className="text-muted-foreground">Tech Stack</span>
                   <span className="font-mono text-foreground">
                     {parsedTechStack.length} item
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Gambar</span>
+                  <span className="font-mono text-foreground">
+                    {images.length} gambar
                   </span>
                 </div>
               </div>

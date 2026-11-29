@@ -27,13 +27,17 @@ export async function apiRequest<T>(
   path: string,
   options: ApiRequestInit = {}
 ): Promise<ApiResponse<T>> {
+  const isFormData = options.body instanceof FormData;
+
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
+    headers: isFormData
+      ? options.headers
+      : {
+          "Content-Type": "application/json",
+          ...options.headers,
+        },
   });
 
   const json = (await res.json().catch(() => null)) as ApiResponse<T> | null;

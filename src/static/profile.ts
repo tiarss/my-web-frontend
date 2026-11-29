@@ -1,3 +1,5 @@
+import type { ProjectLink } from "@/types/api";
+
 export interface ExperienceItem {
   id: string;
   period: string;
@@ -19,8 +21,7 @@ export interface PortfolioProject {
   category: "personal" | "work";
   description: string;
   techStack: string[];
-  liveUrl: string | null;
-  repoUrl: string | null;
+  links: ProjectLink[];
   images?: string[];
   featured: boolean;
 }
@@ -83,8 +84,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Aplikasi jurnal digital end-to-end dengan Next.js, Go (Gin), dan PostgreSQL. Dilengkapi Google & Apple OAuth, refleksi AI berbasis Gemini API, serta visualisasi emosi yang saya kelola sendiri di server pribadi.",
     techStack: ["Next.js", "TypeScript", "Go (Gin)", "PostgreSQL", "Gemini API", "Docker"],
-    liveUrl: "https://cermin.tiarlab.com",
-    repoUrl: null,
+    links: [{ label: "Live App", url: "https://cermin.tiarlab.com" }],
     featured: true,
   },
   {
@@ -99,8 +99,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Frontend web dan aplikasi mobile untuk memantau dan mengontrol pompa air pintar jarak jauh. Mendukung pairing perangkat via QR code, telemetri MQTT real-time, grafik riwayat, dan ekspor laporan Excel.",
     techStack: ["React Native", "Expo", "Next.js", "TypeScript", "MQTT.js", "TanStack Query"],
-    liveUrl: null,
-    repoUrl: null,
+    links: [],
     featured: true,
   },
   {
@@ -115,8 +114,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Aplikasi web dan mobile untuk membangun kebiasaan sikat gigi anak bersama orang tua. Dilengkapi pengingat jadwal, streak harian, kiriman kamera, konten edukasi, serta chat konsultasi AI.",
     techStack: ["React Native", "Expo", "Vue 3", "Go Fiber", "Gemini API"],
-    liveUrl: null,
-    repoUrl: null,
+    links: [],
     featured: true,
   },
   {
@@ -131,8 +129,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Sistem notifikasi kerja untuk karyawan Teman Tuli di Cafe Teman Istimewa. Sensor ESP32, antarmuka pemesanan web, dan tombol darurat memicu getaran langsung di smartwatch tanpa bergantung pada suara.",
     techStack: ["Vue.js", "React Native", "ESP32", "FastAPI", "PostgreSQL"],
-    liveUrl: null,
-    repoUrl: null,
+    links: [],
     featured: true,
   },
   {
@@ -147,8 +144,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Platform internal untuk merencanakan konten bulanan, membuat draft posting LinkedIn serta key visual berbantuan AI, dan mengintegrasikan metrik Google Analytics serta LinkedIn Analytics.",
     techStack: ["React", "Vite", "TypeScript", "Hono", "PostgreSQL", "Docker"],
-    liveUrl: null,
-    repoUrl: null,
+    links: [],
     featured: false,
   },
   {
@@ -163,8 +159,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Dashboard generator dokumen di dalam aplikasi Django menggunakan reusable AI skills dan agents, lengkap dengan template berversi, dependency antar bagian, validasi sumber, dan ekspor DOCX.",
     techStack: ["Python", "Django", "AI Agents", "REST API", "DOCX"],
-    liveUrl: null,
-    repoUrl: null,
+    links: [],
     featured: false,
   },
   {
@@ -179,8 +174,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Mengimplementasikan antarmuka web dan aplikasi mobile point-of-sale untuk operasional toko harian, pencatatan transaksi, serta pengelolaan produk hingga terbit di Google Play.",
     techStack: ["Next.js", "React Native", "Expo", "TypeScript", "TanStack Query"],
-    liveUrl: null,
-    repoUrl: null,
+    links: [],
     featured: false,
   },
   {
@@ -195,8 +189,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Memimpin pengembangan frontend sistem manajemen klinik hewan mencakup rekam medis pasien, jadwal rawat inap, pemantauan pendapatan, hingga laporan operasional.",
     techStack: ["Next.js", "TypeScript", "Ant Design", "Tailwind CSS", "Zustand"],
-    liveUrl: null,
-    repoUrl: null,
+    links: [],
     featured: false,
   },
   {
@@ -211,8 +204,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       "Fitur di admin panel untuk menyederhanakan alur unggah produk penjual serta onboarding toko baru, berdampingan dengan pemeliharaan 10+ template storefront kustom.",
     techStack: ["Next.js", "TypeScript", "GraphQL", "Tailwind CSS", "SCSS"],
-    liveUrl: null,
-    repoUrl: null,
+    links: [],
     featured: false,
   },
 ];

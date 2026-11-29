@@ -173,16 +173,31 @@ export function CmsProjectsView() {
                         {project.featured && (
                           <Badge variant="outline">Featured</Badge>
                         )}
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-muted-foreground hover:text-primary"
-                            title="Buka live URL"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
+                        {(project.links ?? [])
+                          .filter((link) => /^https?:\/\//i.test(link.url))
+                          .slice(0, 3)
+                          .map((link, idx) => (
+                            <a
+                              key={`${link.label}-${link.url}-${idx}`}
+                              href={link.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 rounded-md border border-border bg-secondary/40 px-1.5 py-0.5 text-[11px] text-muted-foreground hover:text-primary transition-colors"
+                              title={link.url}
+                            >
+                              <span>{link.label}</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          ))}
+                        {(project.links ?? []).filter((link) =>
+                          /^https?:\/\//i.test(link.url)
+                        ).length > 3 && (
+                          <span className="font-mono text-[10px] text-muted-foreground">
+                            +
+                            {(project.links ?? []).filter((link) =>
+                              /^https?:\/\//i.test(link.url)
+                            ).length - 3}
+                          </span>
                         )}
                       </div>
 

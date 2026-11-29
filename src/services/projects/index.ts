@@ -1,13 +1,12 @@
 import { apiRequest, type ApiRequestInit } from "@/services";
-import type { Project } from "@/types/api";
+import type { Project, ProjectLink } from "@/types/api";
 
 export interface CreateProjectPayload {
   title: string;
   slug: string;
   description: string;
   techStack?: string[];
-  repoUrl?: string;
-  liveUrl?: string;
+  links?: ProjectLink[];
   images?: string[];
   featured?: boolean;
   published?: boolean;

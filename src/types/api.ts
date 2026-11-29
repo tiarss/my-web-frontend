@@ -31,14 +31,18 @@ export interface Post {
   updatedAt?: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   id: number;
   title: string;
   slug: string;
   description: string;
   techStack: string[];
-  repoUrl: string | null;
-  liveUrl: string | null;
+  links: ProjectLink[];
   images: string[];
   featured: boolean;
   published: boolean;

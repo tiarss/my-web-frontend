@@ -21,8 +21,7 @@ function mapLiveProjects(items: Project[]): PortfolioProject[] {
     category: item.featured ? "personal" : "work",
     description: item.description,
     techStack: item.techStack,
-    liveUrl: item.liveUrl,
-    repoUrl: item.repoUrl,
+    links: item.links ?? [],
     images: item.images ?? [],
     featured: item.featured,
   }));

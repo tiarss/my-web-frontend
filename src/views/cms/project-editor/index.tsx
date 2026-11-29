@@ -7,6 +7,7 @@ import { ArrowLeft, Eye, PenLine, Save } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/helpers/cn";
 import { slugify } from "@/helpers/slug";
+import type { ProjectLink } from "@/types/api";
 import {
   useCmsProject,
   useCreateProject,
@@ -14,6 +15,10 @@ import {
 } from "@/views/cms/hooks/use-cms-projects";
 import { useDeleteUploadedImage } from "@/views/cms/hooks/use-cms-uploads";
 import { ProjectImagesField } from "@/views/cms/project-editor/partials/project-images-field";
+import {
+  ProjectLinksField,
+  type ProjectLinkDraft,
+} from "@/views/cms/project-editor/partials/project-links-field";
 import { ProjectCard } from "@/components/item/project/project-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,6 +32,14 @@ import { Textarea } from "@/components/ui/textarea";
 interface CmsProjectEditorViewProps {
   mode: "create" | "edit";
   projectId?: number;
+}
+
+function createLinkDraft(label = "", url = ""): ProjectLinkDraft {
+  return {
+    id: crypto.randomUUID(),
+    label,
+    url,
+  };
 }
 
 export function CmsProjectEditorView({
@@ -49,8 +62,7 @@ export function CmsProjectEditorView({
   const [slugTouched, setSlugTouched] = useState(false);
   const [description, setDescription] = useState("");
   const [techInput, setTechInput] = useState("");
-  const [liveUrl, setLiveUrl] = useState("");
-  const [repoUrl, setRepoUrl] = useState("");
+  const [links, setLinks] = useState<ProjectLinkDraft[]>([]);
   const [images, setImages] = useState<string[]>([]);
   const [isUploadingImages, setIsUploadingImages] = useState(false);
   const [sortOrder, setSortOrder] = useState("0");
@@ -65,8 +77,11 @@ export function CmsProjectEditorView({
     setSlugTouched(true);
     setDescription(existingProject.description);
     setTechInput(existingProject.techStack.join(", "));
-    setLiveUrl(existingProject.liveUrl ?? "");
-    setRepoUrl(existingProject.repoUrl ?? "");
+    setLinks(
+      (existingProject.links ?? []).map((item) =>
+        createLinkDraft(item.label, item.url)
+      )
+    );
     setImages(existingProject.images ?? []);
     setSortOrder(String(existingProject.sortOrder ?? 0));
     setFeatured(existingProject.featured);
@@ -78,6 +93,10 @@ export function CmsProjectEditorView({
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+
+  const previewLinks: ProjectLink[] = links
+    .map((item) => ({ label: item.label.trim(), url: item.url.trim() }))
+    .filter((item) => item.label.length > 0 && /^https?:\/\//i.test(item.url));
 
   function handleTitleChange(value: string) {
     setTitle(value);
@@ -122,13 +141,29 @@ export function CmsProjectEditorView({
       return;
     }
 
+    const nonEmptyLinks = links
+      .map((item) => ({ label: item.label.trim(), url: item.url.trim() }))
+      .filter((item) => item.label.length > 0 || item.url.length > 0);
+
+    for (const item of nonEmptyLinks) {
+      if (!item.label) {
+        toast.error("Setiap link harus memiliki label (mis. Website, GitHub)");
+        return;
+      }
+      if (!/^https?:\/\//i.test(item.url)) {
+        toast.error(
+          `URL untuk link "${item.label}" harus diawali http:// atau https://`
+        );
+        return;
+      }
+    }
+
     const payload = {
       title: title.trim(),
       slug: slug.trim(),
       description: description.trim(),
       techStack: parsedTechStack,
-      liveUrl: liveUrl.trim() || undefined,
-      repoUrl: repoUrl.trim() || undefined,
+      links: nonEmptyLinks,
       images,
       sortOrder: Number(sortOrder) || 0,
       featured,
@@ -285,29 +320,9 @@ export function CmsProjectEditorView({
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="project-live">Live URL (opsional)</Label>
-                    <Input
-                      id="project-live"
-                      type="url"
-                      placeholder="https://cermin.tiarlab.com"
-                      value={liveUrl}
-                      onChange={(e) => setLiveUrl(e.target.value)}
-                    />
-                  </div>
+                <Separator />
 
-                  <div className="space-y-1.5">
-                    <Label htmlFor="project-repo">Repo URL (opsional)</Label>
-                    <Input
-                      id="project-repo"
-                      type="url"
-                      placeholder="https://github.com/tiarss/..."
-                      value={repoUrl}
-                      onChange={(e) => setRepoUrl(e.target.value)}
-                    />
-                  </div>
-                </div>
+                <ProjectLinksField links={links} onChange={setLinks} />
 
                 <Separator />
 
@@ -339,8 +354,7 @@ export function CmsProjectEditorView({
                     description ||
                     "Deskripsi project akan tampil di bagian ini.",
                   techStack: parsedTechStack,
-                  liveUrl: liveUrl.trim() || null,
-                  repoUrl: repoUrl.trim() || null,
+                  links: previewLinks,
                   images,
                   featured,
                 }}
@@ -452,6 +466,12 @@ export function CmsProjectEditorView({
                   <span className="text-muted-foreground">Gambar</span>
                   <span className="font-mono text-foreground">
                     {images.length} gambar
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Links</span>
+                  <span className="font-mono text-foreground">
+                    {previewLinks.length} link
                   </span>
                 </div>
               </div>

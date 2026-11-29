@@ -10,6 +10,9 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const images = project.images ?? [];
   const coverImage = images[0];
+  const links = (project.links ?? []).filter((link) =>
+    /^https?:\/\//i.test(link.url)
+  );
 
   return (
     <>
@@ -78,28 +81,25 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Repo <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-              >
-                Kunjungi <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            )}
-          </div>
+          {links.length > 0 && (
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+              {links.map((link, idx) => (
+                <a
+                  key={`${link.label}-${link.url}-${idx}`}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={
+                    idx === 0
+                      ? "inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                      : "inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  }
+                >
+                  {link.label} <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </article>
 

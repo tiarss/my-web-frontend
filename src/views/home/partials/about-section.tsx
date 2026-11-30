@@ -1,7 +1,16 @@
+import { useTranslations } from "next-intl";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { PROFILE, SKILL_GROUPS } from "@/static/profile";
+import type { AppLocale } from "@/i18n/routing";
+import {
+  getLocalizedEducation,
+  PROFILE,
+  SKILL_GROUPS,
+} from "@/static/profile";
 
-export function AboutSection() {
+export function AboutSection({ locale }: { locale: AppLocale }) {
+  const t = useTranslations("about");
+  const education = getLocalizedEducation(locale);
+
   return (
     <section
       id="profile"
@@ -13,17 +22,16 @@ export function AboutSection() {
           <div className="space-y-6 max-w-3xl">
             <div className="space-y-3">
               <p className="font-mono text-xs uppercase tracking-widest text-primary">
-                01 / Profile &amp; Skills
+                {t("eyebrow")}
               </p>
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-foreground">
-                {PROFILE.aboutHeadline}
+                {t("headline")}
               </h2>
             </div>
 
             <div className="space-y-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
-              {PROFILE.aboutParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+              <p>{t("p1")}</p>
+              <p>{t("p2")}</p>
             </div>
           </div>
 
@@ -31,37 +39,35 @@ export function AboutSection() {
           <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-border divide-y sm:divide-y-0 sm:divide-x divide-border">
             <div className="py-6 sm:pr-6 space-y-1">
               <p className="font-mono text-xs text-muted-foreground">
-                Pengalaman
+                {t("expLabel")}
               </p>
               <p className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                {PROFILE.yearsExp} Tahun
+                {PROFILE.yearsExp} {t("expValue")}
               </p>
-              <p className="text-xs text-muted-foreground">
-                Web, Mobile, Backend &amp; AI Workflows
-              </p>
+              <p className="text-xs text-muted-foreground">{t("expSub")}</p>
             </div>
 
             <div className="py-6 sm:px-6 space-y-1">
               <p className="font-mono text-xs text-muted-foreground">
-                Produk &amp; Sistem
+                {t("productsLabel")}
               </p>
               <p className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                9+ Proyek
+                {t("productsValue")}
               </p>
               <p className="text-xs text-muted-foreground">
-                Personal, Client, App Store &amp; Google Play
+                {t("productsSub")}
               </p>
             </div>
 
             <div className="py-6 sm:pl-6 space-y-1">
               <p className="font-mono text-xs text-muted-foreground">
-                Pendidikan • {PROFILE.education.period}
+                {t("educationLabel")} • {education.period}
               </p>
               <p className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                {PROFILE.education.degree}
+                {education.degree}
               </p>
               <p className="text-xs text-muted-foreground">
-                {PROFILE.education.school} — IPK {PROFILE.education.gpa}
+                {education.school} — {t("gpaLabel")} {education.gpa}
               </p>
             </div>
           </div>

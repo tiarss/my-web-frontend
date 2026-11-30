@@ -4,11 +4,13 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "@/helpers/cn";
+import type { AppLocale } from "@/i18n/routing";
 
 interface ProjectImageLightboxProps {
   title: string;
   images: string[];
   initialIndex?: number;
+  locale?: AppLocale;
   onClose: () => void;
 }
 
@@ -16,8 +18,10 @@ export function ProjectImageLightbox({
   title,
   images,
   initialIndex = 0,
+  locale = "id",
   onClose,
 }: ProjectImageLightboxProps) {
+  const isEn = locale === "en";
   const [activeIndex, setActiveIndex] = useState(
     Math.min(Math.max(initialIndex, 0), Math.max(0, images.length - 1))
   );
@@ -47,7 +51,7 @@ export function ProjectImageLightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Galeri ${title}`}
+      aria-label={isEn ? `${title} gallery` : `Galeri ${title}`}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
     >
       <div
@@ -66,7 +70,7 @@ export function ProjectImageLightbox({
           </div>
           <button
             type="button"
-            aria-label="Tutup galeri"
+            aria-label={isEn ? "Close gallery" : "Tutup galeri"}
             onClick={onClose}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
           >
@@ -77,7 +81,7 @@ export function ProjectImageLightbox({
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
           <Image
             src={activeUrl}
-            alt={`${title} - gambar ${activeIndex + 1}`}
+            alt={`${title} - ${isEn ? "image" : "gambar"} ${activeIndex + 1}`}
             fill
             unoptimized
             className="object-contain"
@@ -87,7 +91,7 @@ export function ProjectImageLightbox({
             <>
               <button
                 type="button"
-                aria-label="Gambar sebelumnya"
+                aria-label={isEn ? "Previous image" : "Gambar sebelumnya"}
                 onClick={() =>
                   setActiveIndex(
                     (prev) => (prev - 1 + images.length) % images.length
@@ -99,7 +103,7 @@ export function ProjectImageLightbox({
               </button>
               <button
                 type="button"
-                aria-label="Gambar berikutnya"
+                aria-label={isEn ? "Next image" : "Gambar berikutnya"}
                 onClick={() =>
                   setActiveIndex((prev) => (prev + 1) % images.length)
                 }
@@ -117,7 +121,9 @@ export function ProjectImageLightbox({
               <button
                 key={url}
                 type="button"
-                aria-label={`Pilih gambar ${idx + 1}`}
+                aria-label={
+                  isEn ? `Select image ${idx + 1}` : `Pilih gambar ${idx + 1}`
+                }
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
                   "relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition-all cursor-pointer",

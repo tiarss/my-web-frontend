@@ -1,24 +1,26 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/helpers/cn";
 import { BrandLogo } from "@/components/brand-logo";
-
-const NAV_ITEMS = [
-  { label: "Profile", href: "/#profile" },
-  { label: "Portfolio", href: "/#portfolio" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Blog", href: "/blog" },
-];
+import { LocaleSwitcher } from "@/components/locale-switcher";
 
 export function PublicHeader() {
   const pathname = usePathname();
+  const t = useTranslations("nav");
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { label: t("profile"), href: "/#profile" },
+    { label: t("portfolio"), href: "/#portfolio" },
+    { label: t("experience"), href: "/#experience" },
+    { label: t("blog"), href: "/blog" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -26,10 +28,6 @@ export function PublicHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   const overHero = isHome && !scrolled && !mobileOpen;
 
@@ -43,15 +41,12 @@ export function PublicHeader() {
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
-        <Link
-          href="/"
-          className="transition-opacity hover:opacity-85"
-        >
+        <Link href="/" className="transition-opacity hover:opacity-85">
           <BrandLogo inverted={overHero} />
         </Link>
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active =
               (item.href === "/blog" && pathname.startsWith("/blog")) ||
               (item.href === "/#portfolio" && pathname.startsWith("/projects"));
@@ -74,7 +69,11 @@ export function PublicHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <div className="hidden sm:block">
+            <LocaleSwitcher inverted={overHero} />
+          </div>
+
           <Link
             href="/#contact"
             className={cn(
@@ -84,12 +83,12 @@ export function PublicHeader() {
                 : "bg-foreground text-white hover:bg-primary"
             )}
           >
-            Hubungi Saya
+            {t("contactCta")}
           </Link>
 
           <button
             type="button"
-            aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
+            aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
             onClick={() => setMobileOpen((prev) => !prev)}
             className={cn(
               "inline-flex md:hidden items-center justify-center rounded-full p-2 transition-colors",
@@ -98,18 +97,30 @@ export function PublicHeader() {
                 : "text-foreground hover:bg-muted"
             )}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
         <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md px-6 py-4 space-y-3 text-foreground">
+          <div className="flex items-center justify-between pb-1">
+            <span className="font-mono text-xs text-muted-foreground">
+              Language
+            </span>
+            <LocaleSwitcher />
+          </div>
+
           <nav className="flex flex-col gap-2">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const active =
                 (item.href === "/blog" && pathname.startsWith("/blog")) ||
-                (item.href === "/#portfolio" && pathname.startsWith("/projects"));
+                (item.href === "/#portfolio" &&
+                  pathname.startsWith("/projects"));
               return (
                 <Link
                   key={item.href}
@@ -132,7 +143,7 @@ export function PublicHeader() {
             onClick={() => setMobileOpen(false)}
             className="flex w-full items-center justify-center rounded-full bg-foreground px-4 py-2.5 text-xs font-semibold text-white hover:bg-primary transition-colors"
           >
-            Hubungi Saya
+            {t("contactCta")}
           </Link>
         </div>
       )}

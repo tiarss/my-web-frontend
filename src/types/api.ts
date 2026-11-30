@@ -36,6 +36,17 @@ export interface ProjectLink {
   url: string;
 }
 
+export interface ProjectTranslation {
+  title?: string;
+  description?: string;
+  contentJson?: unknown | null;
+  contentHtml?: string | null;
+}
+
+export interface ProjectTranslations {
+  en?: ProjectTranslation;
+}
+
 export interface Project {
   id: number;
   title: string;
@@ -46,6 +57,7 @@ export interface Project {
   techStack: string[];
   links: ProjectLink[];
   images: string[];
+  translations?: ProjectTranslations;
   featured: boolean;
   published: boolean;
   sortOrder: number;

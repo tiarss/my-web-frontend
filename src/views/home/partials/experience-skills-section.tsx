@@ -1,23 +1,31 @@
+import { useTranslations } from "next-intl";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { EXPERIENCES } from "@/static/profile";
+import type { AppLocale } from "@/i18n/routing";
+import { getLocalizedExperiences } from "@/static/profile";
 
-export function ExperienceSkillsSection() {
+export function ExperienceSkillsSection({ locale }: { locale: AppLocale }) {
+  const t = useTranslations("experience");
+  const experiences = getLocalizedExperiences(locale);
+
   return (
-    <section id="experience" className="min-h-svh flex items-center py-24 sm:py-32 border-b border-border snap-start">
+    <section
+      id="experience"
+      className="min-h-svh flex items-center py-24 sm:py-32 border-b border-border snap-start"
+    >
       <div className="mx-auto w-full max-w-6xl px-6">
         {/* Experience Timeline */}
         <ScrollReveal className="space-y-12">
           <div className="space-y-3 max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-widest text-primary">
-              03 / Experience
+              {t("eyebrow")}
             </p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-foreground">
-              Pengalaman yang memperluas cara saya membangun.
+              {t("headline")}
             </h2>
           </div>
 
           <div className="divide-y divide-border border-t border-b border-border">
-            {EXPERIENCES.map((exp) => (
+            {experiences.map((exp) => (
               <div
                 key={exp.id}
                 className="grid grid-cols-1 md:grid-cols-12 gap-6 py-8"

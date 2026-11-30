@@ -1,14 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/helpers/cn";
 import { PostRow, type PostListItem } from "@/components/item/post/post-row";
 import { MOCK_POSTS } from "@/static/profile";
 import type { PaginationMeta } from "@/types/api";
 
-const CATEGORIES = ["Semua", "Engineering", "Case Study", "Product"] as const;
+const CATEGORIES = ["Engineering", "Case Study", "Product"] as const;
 
 interface BlogViewProps {
   livePosts?: PostListItem[];
@@ -16,12 +18,21 @@ interface BlogViewProps {
 }
 
 export function BlogView({ livePosts, meta }: BlogViewProps) {
+  const locale = useLocale() as AppLocale;
+  const t = useTranslations("blog");
+
   const isLive = Boolean(livePosts && livePosts.length > 0);
-  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
+  const allLabel = t("allCategory");
+  const [selectedCategory, setSelectedCategory] = useState<string>("__ALL__");
+
+  const filterOptions = [
+    { id: "__ALL__", label: allLabel },
+    ...CATEGORIES.map((category) => ({ id: category, label: category })),
+  ];
 
   const postsToRender = isLive
     ? livePosts!
-    : selectedCategory === "Semua"
+    : selectedCategory === "__ALL__"
       ? MOCK_POSTS
       : MOCK_POSTS.filter((post) => post.category === selectedCategory);
 
@@ -31,28 +42,25 @@ export function BlogView({ livePosts, meta }: BlogViewProps) {
         <header className="space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            {isLive
-              ? "Live • cms-api.tiarlab.com"
-              : "Mockup Preview • Publikasikan tulisan di CMS untuk tampil di sini"}
+            {isLive ? t("liveBadge") : t("mockBadge")}
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-foreground">
-            Tulisan.
+            {t("headline")}
           </h1>
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-muted-foreground">
-            Catatan teknis seputar rekayasa frontend, arsitektur backend, AI
-            workflows, dan pelajaran dari membangun produk nyata.
+            {t("subtitle")}
           </p>
 
           {!isLive && (
             <div className="flex flex-wrap gap-2 pt-2">
-              {CATEGORIES.map((category) => {
-                const active = selectedCategory === category;
+              {filterOptions.map((category) => {
+                const active = selectedCategory === category.id;
                 return (
                   <button
-                    key={category}
+                    key={category.id}
                     type="button"
-                    onClick={() => setSelectedCategory(category)}
+                    onClick={() => setSelectedCategory(category.id)}
                     className={cn(
                       "rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                       active
@@ -60,7 +68,7 @@ export function BlogView({ livePosts, meta }: BlogViewProps) {
                         : "border border-border bg-card text-muted-foreground hover:text-foreground"
                     )}
                   >
-                    {category}
+                    {category.label}
                   </button>
                 );
               })}
@@ -70,14 +78,18 @@ export function BlogView({ livePosts, meta }: BlogViewProps) {
 
         <section className="border-t border-border">
           {postsToRender.map((post) => (
-            <PostRow key={post.id} post={post} />
+            <PostRow key={post.id} post={post} locale={locale} />
           ))}
         </section>
 
         {isLive && meta && meta.totalPages > 1 && (
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-mono">
-              Halaman {meta.page} dari {meta.totalPages} ({meta.total} tulisan)
+              {t("pagination", {
+                page: meta.page,
+                totalPages: meta.totalPages,
+                total: meta.total,
+              })}
             </span>
             <div className="flex items-center gap-2">
               {meta.page > 1 && (
@@ -86,7 +98,7 @@ export function BlogView({ livePosts, meta }: BlogViewProps) {
                   className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-1.5 font-medium text-foreground hover:bg-secondary transition-colors"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
-                  Prev
+                  {t("prev")}
                 </Link>
               )}
               {meta.page < meta.totalPages && (
@@ -94,7 +106,7 @@ export function BlogView({ livePosts, meta }: BlogViewProps) {
                   href={`/blog?page=${meta.page + 1}`}
                   className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-1.5 font-medium text-foreground hover:bg-secondary transition-colors"
                 >
-                  Next
+                  {t("next")}
                   <ChevronRight className="h-3.5 w-3.5" />
                 </Link>
               )}

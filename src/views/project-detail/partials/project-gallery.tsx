@@ -4,19 +4,26 @@ import Image from "next/image";
 import { useState } from "react";
 import { Images } from "lucide-react";
 import { cn } from "@/helpers/cn";
+import type { AppLocale } from "@/i18n/routing";
 import { ProjectImageLightbox } from "@/components/item/project/project-image-lightbox";
 
 interface ProjectGalleryProps {
   title: string;
   images: string[];
+  locale?: AppLocale;
 }
 
-export function ProjectGallery({ title, images }: ProjectGalleryProps) {
+export function ProjectGallery({
+  title,
+  images,
+  locale = "id",
+}: ProjectGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   if (images.length === 0) return null;
 
+  const isEn = locale === "en";
   const safeIndex = Math.min(activeIndex, images.length - 1);
   const activeUrl = images[safeIndex];
 
@@ -25,12 +32,12 @@ export function ProjectGallery({ title, images }: ProjectGalleryProps) {
       <button
         type="button"
         onClick={() => setLightboxOpen(true)}
-        aria-label={`Perbesar gambar ${title}`}
+        aria-label={isEn ? `Zoom image ${title}` : `Perbesar gambar ${title}`}
         className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-secondary/40 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <Image
           src={activeUrl}
-          alt={`${title} - gambar ${safeIndex + 1}`}
+          alt={`${title} - ${isEn ? "image" : "gambar"} ${safeIndex + 1}`}
           fill
           unoptimized
           className="object-cover transition-transform duration-500 group-hover:scale-[1.015]"
@@ -39,7 +46,9 @@ export function ProjectGallery({ title, images }: ProjectGalleryProps) {
           <Images className="h-3.5 w-3.5" />
           {images.length > 1
             ? `${safeIndex + 1} / ${images.length}`
-            : "Lihat gambar"}
+            : isEn
+              ? "View image"
+              : "Lihat gambar"}
         </span>
       </button>
 
@@ -49,7 +58,9 @@ export function ProjectGallery({ title, images }: ProjectGalleryProps) {
             <button
               key={url}
               type="button"
-              aria-label={`Pilih gambar ${idx + 1}`}
+              aria-label={
+                isEn ? `Select image ${idx + 1}` : `Pilih gambar ${idx + 1}`
+              }
               onClick={() => setActiveIndex(idx)}
               className={cn(
                 "relative h-16 w-28 shrink-0 overflow-hidden rounded-xl border-2 transition-all cursor-pointer",
@@ -75,6 +86,7 @@ export function ProjectGallery({ title, images }: ProjectGalleryProps) {
           title={title}
           images={images}
           initialIndex={safeIndex}
+          locale={locale}
           onClose={() => setLightboxOpen(false)}
         />
       )}

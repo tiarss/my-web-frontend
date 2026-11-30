@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing, type AppLocale } from "@/i18n/routing";
 import { projectsService } from "@/services/projects";
-import { PORTFOLIO_PROJECTS } from "@/static/profile";
+import { getLocalizedPortfolioProjects } from "@/static/profile";
 import {
   ProjectDetailView,
   type ProjectDetailData,
 } from "@/views/project-detail";
 
 interface ProjectDetailPageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
-async function resolveProject(slug: string): Promise<ProjectDetailData | null> {
+async function resolveProject(
+  slug: string,
+  locale: AppLocale
+): Promise<ProjectDetailData | null> {
   try {
     const liveProject = await projectsService.getBySlug(slug, {
+      lang: locale,
       next: { revalidate: 30 },
     });
     if (liveProject) {
@@ -21,7 +28,11 @@ async function resolveProject(slug: string): Promise<ProjectDetailData | null> {
         title: liveProject.title,
         slug: liveProject.slug,
         description: liveProject.description,
-        context: liveProject.featured ? "Featured Project" : "Portfolio Project",
+        context: liveProject.featured
+          ? locale === "en"
+            ? "Featured Project"
+            : "Proyek Pilihan"
+          : "Portfolio Project",
         period: String(new Date(liveProject.createdAt).getFullYear()),
         techStack: liveProject.techStack ?? [],
         links: liveProject.links ?? [],
@@ -34,7 +45,9 @@ async function resolveProject(slug: string): Promise<ProjectDetailData | null> {
     // Fallback to static portfolio projects when not found or backend unreachable
   }
 
-  const fallback = PORTFOLIO_PROJECTS.find((item) => item.slug === slug);
+  const fallback = getLocalizedPortfolioProjects(locale).find(
+    (item) => item.slug === slug
+  );
   if (!fallback) return null;
 
   return {
@@ -54,11 +67,17 @@ async function resolveProject(slug: string): Promise<ProjectDetailData | null> {
 export async function generateMetadata({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = await resolveProject(slug);
+  const { locale, slug } = await params;
+  const activeLocale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
+  const [project, t] = await Promise.all([
+    resolveProject(slug, activeLocale),
+    getTranslations({ locale: activeLocale, namespace: "metadata" }),
+  ]);
 
   if (!project) {
-    return { title: "Project tidak ditemukan" };
+    return { title: t("projectNotFound") };
   }
 
   return {
@@ -70,12 +89,17 @@ export async function generateMetadata({
 export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
-  const { slug } = await params;
-  const project = await resolveProject(slug);
+  const { locale, slug } = await params;
+  const activeLocale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
+  setRequestLocale(activeLocale);
+
+  const project = await resolveProject(slug, activeLocale);
 
   if (!project) {
     notFound();
   }
 
-  return <ProjectDetailView project={project} />;
+  return <ProjectDetailView project={project} locale={activeLocale} />;
 }

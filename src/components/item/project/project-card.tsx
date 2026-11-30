@@ -4,16 +4,54 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Images } from "lucide-react";
+import type { AppLocale } from "@/i18n/routing";
 import type { PortfolioProject } from "@/static/profile";
 import { ProjectImageLightbox } from "./project-image-lightbox";
 
-export function ProjectCard({ project }: { project: PortfolioProject }) {
+const CARD_LABELS: Record<
+  AppLocale,
+  {
+    projectPrefix: string;
+    viewGalleryAria: string;
+    imagesCount: (n: number) => string;
+    viewImage: string;
+    detail: string;
+  }
+> = {
+  id: {
+    projectPrefix: "PROYEK",
+    viewGalleryAria: "Lihat galeri gambar",
+    imagesCount: (n) => `${n} gambar`,
+    viewImage: "Lihat gambar",
+    detail: "Detail",
+  },
+  en: {
+    projectPrefix: "PROJECT",
+    viewGalleryAria: "View image gallery",
+    imagesCount: (n) => `${n} images`,
+    viewImage: "View image",
+    detail: "Details",
+  },
+};
+
+export function ProjectCard({
+  project,
+  locale = "id",
+}: {
+  project: PortfolioProject;
+  locale?: AppLocale;
+}) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const images = project.images ?? [];
   const coverImage = images[0];
   const links = (project.links ?? []).filter((link) =>
     /^https?:\/\//i.test(link.url)
   );
+  const labels = CARD_LABELS[locale];
+  const detailHref =
+    locale === "en"
+      ? `/en/projects/${project.slug}`
+      : `/projects/${project.slug}`;
 
   return (
     <>
@@ -24,7 +62,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
               type="button"
               onClick={() => setLightboxOpen(true)}
               className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-secondary/40 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              aria-label={`Lihat galeri gambar ${project.title}`}
+              aria-label={`${labels.viewGalleryAria} ${project.title}`}
             >
               <Image
                 src={coverImage}
@@ -36,15 +74,15 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
               <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-xs">
                 <Images className="h-3 w-3" />
                 {images.length > 1
-                  ? `${images.length} gambar`
-                  : "Lihat gambar"}
+                  ? labels.imagesCount(images.length)
+                  : labels.viewImage}
               </span>
             </button>
           )}
 
           <div className="flex items-center justify-between gap-3">
             <span className="font-mono text-xs font-medium text-primary">
-              PROYEK {project.number}
+              {labels.projectPrefix} {project.number}
             </span>
             <span className="font-mono text-xs text-muted-foreground">
               {project.period}
@@ -57,7 +95,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
             </p>
             <h3 className="mt-1 text-2xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
               <Link
-                href={`/projects/${project.slug}`}
+                href={detailHref}
                 className="hover:underline underline-offset-4"
               >
                 {project.title}
@@ -104,10 +142,10 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
               </a>
             ))}
             <Link
-              href={`/projects/${project.slug}`}
+              href={detailHref}
               className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:text-primary transition-colors"
             >
-              Detail <ArrowRight className="h-3.5 w-3.5" />
+              {labels.detail} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
@@ -117,6 +155,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
         <ProjectImageLightbox
           title={project.title}
           images={images}
+          locale={locale}
           onClose={() => setLightboxOpen(false)}
         />
       )}

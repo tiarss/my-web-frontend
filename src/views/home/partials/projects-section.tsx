@@ -1,22 +1,34 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/helpers/cn";
+import type { AppLocale } from "@/i18n/routing";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { ProjectCard } from "@/components/item/project/project-card";
-import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/static/profile";
+import {
+  getLocalizedPortfolioProjects,
+  type PortfolioProject,
+} from "@/static/profile";
 import type { Project } from "@/types/api";
 
 type ProjectFilter = "featured" | "work" | "all";
 
-function mapLiveProjects(items: Project[]): PortfolioProject[] {
+function mapLiveProjects(
+  items: Project[],
+  locale: AppLocale
+): PortfolioProject[] {
   return items.map((item, idx) => ({
     id: item.id,
     number: String(idx + 1).padStart(2, "0"),
     title: item.title,
     slug: item.slug,
     tagline: "",
-    context: item.featured ? "Featured Project" : "Portfolio Project",
+    context: item.featured
+      ? locale === "en"
+        ? "Featured Project"
+        : "Proyek Pilihan"
+      : "Portfolio Project",
     period: String(new Date(item.createdAt).getFullYear()),
     category: item.featured ? "personal" : "work",
     description: item.description,
@@ -33,10 +45,13 @@ export function ProjectsSection({
 }: {
   liveProjects?: Project[];
 }) {
+  const locale = useLocale() as AppLocale;
+  const t = useTranslations("portfolio");
+
   const isLive = Boolean(liveProjects && liveProjects.length > 0);
   const allProjects = isLive
-    ? mapLiveProjects(liveProjects!)
-    : PORTFOLIO_PROJECTS;
+    ? mapLiveProjects(liveProjects!, locale)
+    : getLocalizedPortfolioProjects(locale);
 
   const [filter, setFilter] = useState<ProjectFilter>("featured");
 
@@ -46,14 +61,19 @@ export function ProjectsSection({
   const filterOptions: { id: ProjectFilter; label: string }[] = isLive
     ? [
         ...(featuredCount > 0
-          ? [{ id: "featured" as const, label: `Pilihan (${featuredCount})` }]
+          ? [
+              {
+                id: "featured" as const,
+                label: `${t("filterFeatured")} (${featuredCount})`,
+              },
+            ]
           : []),
-        { id: "all" as const, label: `Semua (${allProjects.length})` },
+        { id: "all" as const, label: `${t("filterAll")} (${allProjects.length})` },
       ]
     : [
-        { id: "featured", label: `Pilihan (${featuredCount})` },
-        { id: "work", label: `Kantor & Klien (${workCount})` },
-        { id: "all", label: `Semua (${allProjects.length})` },
+        { id: "featured", label: `${t("filterFeatured")} (${featuredCount})` },
+        { id: "work", label: `${t("filterWork")} (${workCount})` },
+        { id: "all", label: `${t("filterAll")} (${allProjects.length})` },
       ];
 
   const activeFilter =
@@ -75,14 +95,13 @@ export function ProjectsSection({
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="space-y-3 max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-widest text-primary">
-                02 / Portfolio
+                {t("eyebrow")}
               </p>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-foreground">
-                Portofolio &amp; Proyek.
+                {t("headline")}
               </h2>
               <p className="text-sm text-muted-foreground max-w-md">
-                Mulai dari produk pribadi, kolaborasi riset, hingga platform
-                internal di berbagai perusahaan.
+                {t("subtitle")}
               </p>
             </div>
 
@@ -110,7 +129,11 @@ export function ProjectsSection({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {visibleProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                locale={locale}
+              />
             ))}
           </div>
         </ScrollReveal>

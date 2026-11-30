@@ -1,15 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { PROFILE } from "@/static/profile";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
+  const t = useTranslations("hero");
   const sectionRef = useRef<HTMLElement>(null);
   const skyRef = useRef<HTMLDivElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
@@ -98,11 +100,11 @@ export function HeroSection() {
             </div>
 
             <h1 className="hero-stagger text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.03] text-white">
-              {PROFILE.heroHeadline}
+              {t("headline")}
             </h1>
 
             <p className="hero-stagger max-w-lg text-base sm:text-lg leading-relaxed text-white/90">
-              {PROFILE.heroSubtitle}
+              {t("subtitle")}
             </p>
 
             <div className="hero-stagger flex flex-wrap items-center gap-3 pt-2">
@@ -110,14 +112,14 @@ export function HeroSection() {
                 href="/#portfolio"
                 className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-neutral-800"
               >
-                Lihat Portofolio
+                {t("viewPortfolio")}
                 <ArrowDownRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/blog"
                 className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 backdrop-blur-md px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/25"
               >
-                Baca Tulisan
+                {t("readWriting")}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
@@ -141,19 +143,20 @@ export function HeroSection() {
               <div className="absolute inset-x-3.5 bottom-3.5 rounded-2xl bg-white/95 backdrop-blur-md p-3.5 text-neutral-900 shadow-lg space-y-1.5">
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
                   <span className="font-mono uppercase tracking-wider text-[10px]">
-                    Current Role
+                    {t("currentRole")}
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium text-primary">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    Active
+                    {t("active")}
                   </span>
                 </div>
                 <div>
                   <p className="text-sm font-bold tracking-tight">
-                    Fullstack Developer
+                    {t("roleTitle")}
                   </p>
                   <p className="text-[11px] text-muted-foreground">
-                    {PROFILE.currentCompany} • {PROFILE.yearsExp} Yrs Exp
+                    {PROFILE.currentCompany} • {PROFILE.yearsExp}{" "}
+                    {t("yearsExpSuffix")}
                   </p>
                 </div>
               </div>

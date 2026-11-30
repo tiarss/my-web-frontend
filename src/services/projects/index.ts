@@ -1,5 +1,6 @@
 import { apiRequest, type ApiRequestInit } from "@/services";
-import type { Project, ProjectLink } from "@/types/api";
+import type { AppLocale } from "@/i18n/routing";
+import type { Project, ProjectLink, ProjectTranslations } from "@/types/api";
 
 export interface CreateProjectPayload {
   title: string;
@@ -10,6 +11,7 @@ export interface CreateProjectPayload {
   techStack?: string[];
   links?: ProjectLink[];
   images?: string[];
+  translations?: ProjectTranslations;
   featured?: boolean;
   published?: boolean;
   sortOrder?: number;
@@ -17,15 +19,28 @@ export interface CreateProjectPayload {
 
 export type UpdateProjectPayload = Partial<CreateProjectPayload>;
 
+export interface ProjectFetchOptions extends ApiRequestInit {
+  lang?: AppLocale;
+}
+
 export const projectsService = {
-  async getPublic(featured?: boolean, fetchOptions: ApiRequestInit = {}) {
-    const qs = featured !== undefined ? `?featured=${String(featured)}` : "";
+  async getPublic(featured?: boolean, options: ProjectFetchOptions = {}) {
+    const { lang, ...fetchOptions } = options;
+    const params = new URLSearchParams();
+    if (featured !== undefined) params.set("featured", String(featured));
+    if (lang) params.set("lang", lang);
+    const qs = params.toString() ? `?${params.toString()}` : "";
     const res = await apiRequest<Project[]>(`/projects${qs}`, fetchOptions);
     return res.data;
   },
 
-  async getBySlug(slug: string, fetchOptions: ApiRequestInit = {}) {
-    const res = await apiRequest<Project>(`/projects/${slug}`, fetchOptions);
+  async getBySlug(slug: string, options: ProjectFetchOptions = {}) {
+    const { lang, ...fetchOptions } = options;
+    const qs = lang ? `?lang=${lang}` : "";
+    const res = await apiRequest<Project>(
+      `/projects/${slug}${qs}`,
+      fetchOptions
+    );
     return res.data;
   },
 

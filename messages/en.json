@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "profile": "Profile",
+    "portfolio": "Portfolio",
+    "experience": "Experience",
+    "blog": "Blog",
+    "contactCta": "Contact Me",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "headline": "Software for everyday life.",
+    "subtitle": "Started from frontend, grown into fullstack. I build clean, practical web apps, mobile apps, and AI systems with real-world impact.",
+    "viewPortfolio": "View Portfolio",
+    "readWriting": "Read Writing",
+    "currentRole": "Current Role",
+    "active": "Active",
+    "roleTitle": "Fullstack Developer",
+    "yearsExpSuffix": "Yrs Exp"
+  },
+  "about": {
+    "eyebrow": "01 / Profile & Skills",
+    "headline": "Started in frontend. Grown into fullstack.",
+    "p1": "I am a Fullstack Engineer with strong frontend roots and 4+ years of experience building web and mobile applications with React, Next.js, and TypeScript, alongside backends in Node.js, Go, and Python.",
+    "p2": "My work spans AI products, environmental data integrations, end-to-end digital journaling, real-time monitoring dashboards, and accessibility applications.",
+    "expLabel": "Experience",
+    "expValue": "Years",
+    "expSub": "Web, Mobile, Backend & AI Workflows",
+    "productsLabel": "Products & Systems",
+    "productsValue": "9+ Projects",
+    "productsSub": "Personal, Client, App Store & Google Play",
+    "educationLabel": "Education",
+    "gpaLabel": "GPA"
+  },
+  "portfolio": {
+    "eyebrow": "02 / Portfolio",
+    "headline": "Portfolio & Projects.",
+    "subtitle": "From personal products and research collaborations to internal platforms across companies.",
+    "filterFeatured": "Featured",
+    "filterWork": "Work & Clients",
+    "filterAll": "All"
+  },
+  "projectDetail": {
+    "backToPortfolio": "Back to Portfolio",
+    "ctaTitle": "Interested in discussing this project?",
+    "ctaSubtitle": "Open to collaborations, architecture consulting, or engineering opportunities.",
+    "ctaButton": "Contact Me"
+  },
+  "experience": {
+    "eyebrow": "03 / Experience",
+    "headline": "Experience that shaped how I build."
+  },
+  "writing": {
+    "eyebrow": "04 / Writing",
+    "headline": "Notes & Writing.",
+    "viewAll": "View all posts",
+    "read": "Read"
+  },
+  "blog": {
+    "liveBadge": "Live • cms-api.tiarlab.com",
+    "mockBadge": "Mockup Preview • Publish posts in CMS to display them here",
+    "headline": "Writing.",
+    "subtitle": "Technical notes on frontend engineering, backend architecture, AI workflows, and lessons from building real products.",
+    "allCategory": "All",
+    "pagination": "Page {page} of {totalPages} ({total} posts)",
+    "prev": "Previous",
+    "next": "Next",
+    "backToBlog": "Back to all posts",
+    "writtenBy": "Written by {name}",
+    "atCompany": "{role} at {company}",
+    "discussArticle": "Discuss This Article"
+  },
+  "contact": {
+    "eyebrow": "05 / Let's Talk",
+    "headline": "Your next product starts with what you need.",
+    "subtitle": "Tell me about the product or system you want to build. Let's talk about how I can contribute."
+  },
+  "footer": {
+    "blog": "Blog"
+  },
+  "metadata": {
+    "siteDescription": "Personal site, portfolio, and technical writing by Tiar.",
+    "blogTitle": "Blog",
+    "blogDescription": "Technical notes and articles on web, mobile, backend, and AI engineering.",
+    "postNotFound": "Post not found",
+    "projectNotFound": "Project not found"
+  }
+}

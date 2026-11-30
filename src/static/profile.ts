@@ -1,3 +1,4 @@
+import type { AppLocale } from "@/i18n/routing";
 import type { ProjectLink } from "@/types/api";
 
 export interface ExperienceItem {
@@ -372,3 +373,165 @@ export const MOCK_POSTS: MockPost[] = [
     `,
   },
 ];
+
+export function getLocalizedEducation(locale: AppLocale) {
+  if (locale === "en") {
+    return {
+      school: PROFILE.education.school,
+      degree: "B.AppliedSc. – Electronics Engineering",
+      period: PROFILE.education.period,
+      gpa: PROFILE.education.gpa,
+    };
+  }
+  return PROFILE.education;
+}
+
+const EXPERIENCES_EN: ExperienceItem[] = [
+  {
+    id: "fairatmos-fullstack",
+    period: "Jul 2026 – Present",
+    company: "Fairatmos (PT Udara Untuk Semua)",
+    role: "Fullstack Developer",
+    summary:
+      "Developing an AI marketing content generator, an automated document generation dashboard powered by AI agents, and Docker CI/CD pipelines.",
+    highlights: [
+      "Built an AI Marketing Content Generator with React, Vite, Hono, and PostgreSQL for LinkedIn posts & key visuals, including Google Analytics & LinkedIn Analytics integrations.",
+      "Developed an AI Document Generator (TRD–FEG) in Django using reusable AI skills and agents with versioned templates, source validation, and DOCX export.",
+      "Updated GitHub Actions deployment workflows for per-service release validation while contributing to Python services and FOLU Carbon features.",
+    ],
+    stack: ["React", "TypeScript", "Hono", "PostgreSQL", "Python", "Django", "Docker"],
+  },
+  {
+    id: "fairatmos-frontend",
+    period: "Nov 2025 – Jun 2026",
+    company: "Fairatmos (PT Udara Untuk Semua)",
+    role: "Frontend Engineer – Web & Mobile",
+    summary:
+      "Environmental data integration, automated project decks with Claude & MCP, and landing page redesign.",
+    highlights: [
+      "Integrated GBIF, IUCN, and BPS biodiversity datasets into AtmosPortal — cutting data retrieval time from 1–2 days down to 5–10 minutes.",
+      "Resolved raster-to-vector conversion issues in Google Earth Engine, reducing area calculation discrepancies from 50–100 ha to 0.1–1 ha.",
+      "Collaborated on a Claude + MCP workflow that cut project deck preparation time from 3–5 days to 1–2 days.",
+    ],
+    stack: ["Next.js", "TypeScript", "Python", "Flask", "Tailwind CSS", "Zustand"],
+  },
+  {
+    id: "permana",
+    period: "Nov 2023 – Sep 2025",
+    company: "Permana Solutions (PT Permana Karya Teknologi)",
+    role: "Frontend Developer – Web & Mobile",
+    summary:
+      "Built web dashboards and mobile applications for banking, veterinary clinic, education, and retail clients.",
+    highlights: [
+      "Led frontend development for a veterinary clinic management system (medical records, inpatient schedules, revenue reporting).",
+      "Built the web dashboard and mobile interface for a banking Loan Origination System.",
+      "Developed Jula (a web & mobile POS product published on Google Play) as well as an English learning platform.",
+    ],
+    stack: ["Next.js", "React Native", "Expo", "TypeScript", "TanStack Query", "Tailwind CSS"],
+  },
+  {
+    id: "sirclo",
+    period: "Apr 2022 – Oct 2023",
+    company: "SIRCLO (PT Linkar Niaga Solusindo)",
+    role: "Junior Software Engineer – Front End",
+    summary:
+      "Maintained 10+ custom webstore templates and built merchant onboarding workflows.",
+    highlights: [
+      "Developed Cekatan and Quick Setup in the admin panel to streamline product listing and seller onboarding.",
+      "Maintained 10+ storefront templates using an internal design system, Next.js, and GraphQL (Apollo Client).",
+    ],
+    stack: ["Next.js", "TypeScript", "GraphQL", "Tailwind CSS", "SCSS"],
+  },
+];
+
+export function getLocalizedExperiences(locale: AppLocale): ExperienceItem[] {
+  return locale === "en" ? EXPERIENCES_EN : EXPERIENCES;
+}
+
+const PORTFOLIO_PROJECTS_EN_PATCH: Record<
+  string,
+  Pick<PortfolioProject, "tagline" | "context" | "period" | "description" | "links">
+> = {
+  cermin: {
+    tagline: "A space to write and reflect alongside AI.",
+    context: "Personal Project • Live App",
+    period: "Jun 2026 – Present",
+    description:
+      "End-to-end digital journaling app built with Next.js, Go (Gin), and PostgreSQL. Features Google & Apple OAuth, Gemini-powered AI reflections, and emotion visualizations self-hosted on my own server.",
+    links: [{ label: "Live App", url: "https://cermin.tiarlab.com" }],
+  },
+  "epump-v2": {
+    tagline: "Pumps in the field. Control in your pocket.",
+    context: "Collaboration with PLN Merauke",
+    period: "Apr – May 2026",
+    description:
+      "Web and mobile app to monitor and control smart water pumps remotely. Supports QR-code device pairing, real-time MQTT telemetry, historical charts, and Excel report exports.",
+    links: [],
+  },
+  gigase: {
+    tagline: "Helping kids build daily brushing habits.",
+    context: "Dentist Research Collaboration • App Store",
+    period: "Jul – Oct 2025",
+    description:
+      "Web and mobile app helping children and parents build consistent toothbrushing routines with schedule reminders, daily streaks, camera check-ins, educational content, and AI consultation chat.",
+    links: [],
+  },
+  "teman-istimewa": {
+    tagline: "What if notifications could be felt?",
+    context: "CSR Pertamina • Indramayu",
+    period: "Apr – May 2024",
+    description:
+      "Workplace notification system for Deaf staff at Cafe Teman Istimewa. ESP32 sensors, a web ordering interface, and alert buttons trigger vibrations directly on a smartwatch without relying on sound.",
+    links: [],
+  },
+  "ai-marketing-content-generator": {
+    tagline: "OKR-driven marketing planning & AI content generation.",
+    context: "Fairatmos • Internal Platform",
+    period: "Jul 2026 – Present",
+    description:
+      "Internal platform to plan monthly content calendars, draft LinkedIn posts and key visuals with AI, and integrate Google Analytics and LinkedIn Analytics metrics.",
+    links: [],
+  },
+  "ai-document-generator": {
+    tagline: "Automated technical document drafting with AI agents.",
+    context: "Fairatmos • Internal Platform",
+    period: "2026",
+    description:
+      "Document generator dashboard inside a Django application powered by reusable AI skills and agents, featuring versioned templates, cross-section dependencies, source validation, and DOCX export.",
+    links: [],
+  },
+  "jula-pos": {
+    tagline: "Compact web & mobile POS for SMBs.",
+    context: "Permana Solutions • Google Play",
+    period: "2024 – 2025",
+    description:
+      "Implemented the web and mobile point-of-sale interface for daily store operations, transaction logging, and product inventory management published on Google Play.",
+    links: [],
+  },
+  "pet-clinic-management-system": {
+    tagline: "Integrated operations system for veterinary clinics.",
+    context: "Permana Solutions • Client Project",
+    period: "2024 – 2025",
+    description:
+      "Led frontend development of a veterinary clinic management system covering patient medical records, inpatient scheduling, revenue tracking, and operational reporting.",
+    links: [],
+  },
+  "cekatan-quick-setup": {
+    tagline: "Faster merchant onboarding & product listing.",
+    context: "SIRCLO • Merchant Platform",
+    period: "2022 – 2023",
+    description:
+      "Admin panel features simplifying seller product uploads and new store onboarding, alongside maintaining 10+ custom storefront templates.",
+    links: [],
+  },
+};
+
+export function getLocalizedPortfolioProjects(
+  locale: AppLocale
+): PortfolioProject[] {
+  if (locale !== "en") return PORTFOLIO_PROJECTS;
+  return PORTFOLIO_PROJECTS.map((project) => {
+    const patch = PORTFOLIO_PROJECTS_EN_PATCH[project.slug];
+    return patch ? { ...project, ...patch } : project;
+  });
+}

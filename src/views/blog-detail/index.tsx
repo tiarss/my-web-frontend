@@ -1,7 +1,9 @@
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { ReadingProgress } from "@/components/motion/reading-progress";
-import { formatDateId } from "@/helpers/date";
+import { formatDate } from "@/helpers/date";
 import { estimateReadingTime } from "@/helpers/reading-time";
 import { PROFILE } from "@/static/profile";
 
@@ -15,9 +17,16 @@ export interface BlogDetailPost {
   readingTime?: string;
 }
 
-export function BlogDetailView({ post }: { post: BlogDetailPost }) {
+export function BlogDetailView({
+  post,
+  locale = "id",
+}: {
+  post: BlogDetailPost;
+  locale?: AppLocale;
+}) {
+  const t = useTranslations("blog");
   const readingTime =
-    post.readingTime ?? estimateReadingTime(post.contentHtml);
+    post.readingTime ?? estimateReadingTime(post.contentHtml, locale);
 
   return (
     <>
@@ -29,7 +38,7 @@ export function BlogDetailView({ post }: { post: BlogDetailPost }) {
             className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke semua tulisan
+            {t("backToBlog")}
           </Link>
 
           <header className="space-y-4 border-b border-border pb-8">
@@ -39,7 +48,7 @@ export function BlogDetailView({ post }: { post: BlogDetailPost }) {
                   {post.category}
                 </span>
               )}
-              <time>{formatDateId(post.createdAt)}</time>
+              <time>{formatDate(post.createdAt, locale)}</time>
               <span>•</span>
               <span>{readingTime}</span>
             </div>
@@ -63,17 +72,20 @@ export function BlogDetailView({ post }: { post: BlogDetailPost }) {
           <footer className="rounded-2xl border border-border bg-card p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-foreground">
-                Ditulis oleh {PROFILE.name}
+                {t("writtenBy", { name: PROFILE.name })}
               </p>
               <p className="text-xs text-muted-foreground">
-                {PROFILE.role} di {PROFILE.currentCompany}
+                {t("atCompany", {
+                  role: PROFILE.role,
+                  company: PROFILE.currentCompany,
+                })}
               </p>
             </div>
             <Link
               href="/#contact"
               className="inline-flex items-center justify-center rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-white hover:bg-primary transition-colors"
             >
-              Diskusi Artikel Ini
+              {t("discussArticle")}
             </Link>
           </footer>
         </div>

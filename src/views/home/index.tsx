@@ -1,4 +1,5 @@
 import type { PostListItem } from "@/components/item/post/post-row";
+import type { AppLocale } from "@/i18n/routing";
 import type { Project } from "@/types/api";
 import { HomeScrollSnap } from "./partials/home-scroll-snap";
 import { HeroSection } from "./partials/hero-section";
@@ -9,19 +10,20 @@ import { BlogHighlightSection } from "./partials/blog-highlight-section";
 import { ContactSection } from "./partials/contact-section";
 
 interface HomeViewProps {
+  locale: AppLocale;
   posts?: PostListItem[];
   liveProjects?: Project[];
 }
 
-export function HomeView({ posts, liveProjects }: HomeViewProps) {
+export function HomeView({ locale, posts, liveProjects }: HomeViewProps) {
   return (
     <>
       <HomeScrollSnap />
       <HeroSection />
-      <AboutSection />
+      <AboutSection locale={locale} />
       <ProjectsSection liveProjects={liveProjects} />
-      <ExperienceSkillsSection />
-      <BlogHighlightSection posts={posts} />
+      <ExperienceSkillsSection locale={locale} />
+      <BlogHighlightSection locale={locale} posts={posts} />
       <ContactSection />
     </>
   );

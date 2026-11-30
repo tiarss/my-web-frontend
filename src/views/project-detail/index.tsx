@@ -1,5 +1,7 @@
-import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import type { ProjectLink } from "@/types/api";
 import { ProjectGallery } from "@/views/project-detail/partials/project-gallery";
 
@@ -22,7 +24,14 @@ function hasRichContent(html?: string | null): html is string {
   return textOnly.length > 0;
 }
 
-export function ProjectDetailView({ project }: { project: ProjectDetailData }) {
+export function ProjectDetailView({
+  project,
+  locale = "id",
+}: {
+  project: ProjectDetailData;
+  locale?: AppLocale;
+}) {
+  const t = useTranslations("projectDetail");
   const validLinks = (project.links ?? []).filter((link) =>
     /^https?:\/\//i.test(link.url)
   );
@@ -36,7 +45,7 @@ export function ProjectDetailView({ project }: { project: ProjectDetailData }) {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Kembali ke Portofolio
+          {t("backToPortfolio")}
         </Link>
 
         <header className="space-y-5 border-b border-border pb-8">
@@ -90,7 +99,11 @@ export function ProjectDetailView({ project }: { project: ProjectDetailData }) {
           )}
         </header>
 
-        <ProjectGallery title={project.title} images={project.images} />
+        <ProjectGallery
+          title={project.title}
+          images={project.images}
+          locale={locale}
+        />
 
         {showCaseStudy && (
           <article
@@ -102,18 +115,15 @@ export function ProjectDetailView({ project }: { project: ProjectDetailData }) {
         <footer className="rounded-2xl border border-border bg-card p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <p className="text-sm font-semibold text-foreground">
-              Tertarik berdiskusi tentang proyek ini?
+              {t("ctaTitle")}
             </p>
-            <p className="text-xs text-muted-foreground">
-              Terbuka untuk kolaborasi, konsultasi arsitektur, atau peluang
-              engineering.
-            </p>
+            <p className="text-xs text-muted-foreground">{t("ctaSubtitle")}</p>
           </div>
           <Link
             href="/#contact"
             className="inline-flex items-center justify-center rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-white hover:bg-primary transition-colors"
           >
-            Hubungi Saya
+            {t("ctaButton")}
           </Link>
         </footer>
       </div>

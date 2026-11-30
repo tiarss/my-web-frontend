@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "profile": "Profil",
+    "portfolio": "Portofolio",
+    "experience": "Pengalaman",
+    "blog": "Blog",
+    "contactCta": "Hubungi Saya",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu"
+  },
+  "hero": {
+    "headline": "Software untuk kehidupan sehari-hari.",
+    "subtitle": "Berawal dari frontend, berkembang hingga fullstack. Saya membangun aplikasi web, mobile, dan sistem AI yang rapi serta nyata manfaatnya.",
+    "viewPortfolio": "Lihat Portofolio",
+    "readWriting": "Baca Tulisan",
+    "currentRole": "Peran Saat Ini",
+    "active": "Aktif",
+    "roleTitle": "Fullstack Developer",
+    "yearsExpSuffix": "Thn Pengalaman"
+  },
+  "about": {
+    "eyebrow": "01 / Profil & Keahlian",
+    "headline": "Berawal dari frontend. Berkembang hingga fullstack.",
+    "p1": "Saya adalah Fullstack Engineer dengan fondasi frontend yang kuat dan pengalaman lebih dari 4 tahun membangun aplikasi web dan mobile menggunakan React, Next.js, dan TypeScript, serta backend dengan Node.js, Go, dan Python.",
+    "p2": "Proyek-proyek yang saya kerjakan mencakup produk AI, integrasi data lingkungan, jurnal digital end-to-end, dashboard monitoring real-time, hingga aplikasi aksesibilitas.",
+    "expLabel": "Pengalaman",
+    "expValue": "Tahun",
+    "expSub": "Web, Mobile, Backend & AI Workflows",
+    "productsLabel": "Produk & Sistem",
+    "productsValue": "9+ Proyek",
+    "productsSub": "Personal, Klien, App Store & Google Play",
+    "educationLabel": "Pendidikan",
+    "gpaLabel": "IPK"
+  },
+  "portfolio": {
+    "eyebrow": "02 / Portofolio",
+    "headline": "Portofolio & Proyek.",
+    "subtitle": "Mulai dari produk pribadi, kolaborasi riset, hingga platform internal di berbagai perusahaan.",
+    "filterFeatured": "Pilihan",
+    "filterWork": "Kantor & Klien",
+    "filterAll": "Semua"
+  },
+  "projectDetail": {
+    "backToPortfolio": "Kembali ke Portofolio",
+    "ctaTitle": "Tertarik berdiskusi tentang proyek ini?",
+    "ctaSubtitle": "Terbuka untuk kolaborasi, konsultasi arsitektur, atau peluang engineering.",
+    "ctaButton": "Hubungi Saya"
+  },
+  "experience": {
+    "eyebrow": "03 / Pengalaman",
+    "headline": "Pengalaman yang memperluas cara saya membangun."
+  },
+  "writing": {
+    "eyebrow": "04 / Tulisan",
+    "headline": "Catatan & Tulisan.",
+    "viewAll": "Lihat semua tulisan",
+    "read": "Baca"
+  },
+  "blog": {
+    "liveBadge": "Live • cms-api.tiarlab.com",
+    "mockBadge": "Mockup Preview • Publikasikan tulisan di CMS untuk tampil di sini",
+    "headline": "Tulisan.",
+    "subtitle": "Catatan teknis seputar rekayasa frontend, arsitektur backend, AI workflows, dan pelajaran dari membangun produk nyata.",
+    "allCategory": "Semua",
+    "pagination": "Halaman {page} dari {totalPages} ({total} tulisan)",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "backToBlog": "Kembali ke semua tulisan",
+    "writtenBy": "Ditulis oleh {name}",
+    "atCompany": "{role} di {company}",
+    "discussArticle": "Diskusi Artikel Ini"
+  },
+  "contact": {
+    "eyebrow": "05 / Mari Berdiskusi",
+    "headline": "Produk berikutnya bermula dari kebutuhan Anda.",
+    "subtitle": "Ceritakan produk atau sistem yang ingin Anda bangun. Mari bicarakan bagaimana saya bisa berkontribusi."
+  },
+  "footer": {
+    "blog": "Blog"
+  },
+  "metadata": {
+    "siteDescription": "Web pribadi, portofolio, dan tulisan teknis oleh Tiar.",
+    "blogTitle": "Blog",
+    "blogDescription": "Catatan teknis dan tulisan seputar rekayasa web, mobile, backend, dan AI.",
+    "postNotFound": "Tulisan tidak ditemukan",
+    "projectNotFound": "Project tidak ditemukan"
+  }
+}

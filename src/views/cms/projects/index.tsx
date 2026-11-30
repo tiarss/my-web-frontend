@@ -173,6 +173,13 @@ export function CmsProjectsView() {
                         {project.featured && (
                           <Badge variant="outline">Featured</Badge>
                         )}
+                        {(project.translations?.en?.title ||
+                          project.translations?.en?.description ||
+                          project.translations?.en?.contentHtml) && (
+                          <Badge variant="secondary" className="font-mono">
+                            EN
+                          </Badge>
+                        )}
                         {(project.links ?? [])
                           .filter((link) => /^https?:\/\//i.test(link.url))
                           .slice(0, 3)

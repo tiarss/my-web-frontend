@@ -57,8 +57,6 @@
     "read": "Read"
   },
   "blog": {
-    "liveBadge": "Live • cms-api.tiarlab.com",
-    "mockBadge": "Mockup Preview • Publish posts in CMS to display them here",
     "headline": "Writing.",
     "subtitle": "Technical notes on frontend engineering, backend architecture, AI workflows, and lessons from building real products.",
     "allCategory": "All",

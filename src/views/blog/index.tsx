@@ -40,11 +40,6 @@ export function BlogView({ livePosts, meta }: BlogViewProps) {
     <div className="pt-32 pb-24">
       <div className="mx-auto max-w-4xl px-6 space-y-12">
         <header className="space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            {isLive ? t("liveBadge") : t("mockBadge")}
-          </div>
-
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-foreground">
             {t("headline")}
           </h1>

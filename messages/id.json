@@ -57,8 +57,6 @@
     "read": "Baca"
   },
   "blog": {
-    "liveBadge": "Live • cms-api.tiarlab.com",
-    "mockBadge": "Mockup Preview • Publikasikan tulisan di CMS untuk tampil di sini",
     "headline": "Tulisan.",
     "subtitle": "Catatan teknis seputar rekayasa frontend, arsitektur backend, AI workflows, dan pelajaran dari membangun produk nyata.",
     "allCategory": "Semua",

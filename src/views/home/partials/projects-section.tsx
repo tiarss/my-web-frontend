@@ -28,7 +28,9 @@ function mapLiveProjects(
       ? locale === "en"
         ? "Featured Project"
         : "Proyek Pilihan"
-      : "Portfolio Project",
+      : locale === "en"
+        ? "Portfolio Project"
+        : "Proyek Portofolio",
     period: String(new Date(item.createdAt).getFullYear()),
     category: item.featured ? "personal" : "work",
     description: item.description,

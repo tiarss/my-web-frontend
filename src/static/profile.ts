@@ -48,18 +48,10 @@ export const PROFILE = {
   brand: "tiarlab",
   name: "Muhammad Bahtiar Subrata",
   shortName: "Tiar",
-  role: "Fullstack Engineer",
+  role: "Fullstack Developer",
   currentCompany: "Fairatmos",
   location: "Jakarta, Indonesia",
   yearsExp: "4+",
-  heroHeadline: "Software untuk kehidupan sehari-hari.",
-  heroSubtitle:
-    "Berawal dari frontend, berkembang hingga fullstack. Saya membangun aplikasi web, mobile, dan sistem AI yang rapi serta nyata manfaatnya.",
-  aboutHeadline: "Berawal dari frontend. Berkembang hingga fullstack.",
-  aboutParagraphs: [
-    "Saya adalah Fullstack Engineer dengan fondasi frontend yang kuat dan pengalaman lebih dari 4 tahun membangun aplikasi web dan mobile menggunakan React, Next.js, dan TypeScript, serta backend dengan Node.js, Go, dan Python.",
-    "Proyek-proyek yang saya kerjakan mencakup produk AI, integrasi data lingkungan, jurnal digital end-to-end, dashboard monitoring real-time, hingga aplikasi aksesibilitas.",
-  ],
   education: {
     school: "Politeknik Elektronika Negeri Surabaya (PENS)",
     degree: "D4 – Teknik Elektronika",
@@ -220,11 +212,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "Fairatmos (PT Udara Untuk Semua)",
     role: "Fullstack Developer",
     summary:
-      "Mengembangkan AI marketing content generator, dashboard generator dokumen otomatis dengan AI agents, serta pipeline CI/CD Docker.",
+      "Mengembangkan AI marketing content generator dan dashboard generator dokumen otomatis dengan AI agents.",
     highlights: [
       "Membangun AI Marketing Content Generator dengan React, Vite, Hono, dan PostgreSQL untuk posting LinkedIn & key visual, termasuk integrasi Google Analytics & LinkedIn Analytics.",
       "Mengembangkan AI Document Generator (TRD–FEG) di Django menggunakan reusable AI skills dan agents dengan template berversi, validasi sumber, dan ekspor DOCX.",
-      "Memperbarui workflow deployment GitHub Actions untuk validasi rilis per service serta mengembangkan layanan Python & fitur Karbon FOLU.",
     ],
     stack: ["React", "TypeScript", "Hono", "PostgreSQL", "Python", "Django", "Docker"],
   },
@@ -378,7 +369,7 @@ export function getLocalizedEducation(locale: AppLocale) {
   if (locale === "en") {
     return {
       school: PROFILE.education.school,
-      degree: "B.AppliedSc. – Electronics Engineering",
+      degree: "B.A.Sc. – Electronics Engineering",
       period: PROFILE.education.period,
       gpa: PROFILE.education.gpa,
     };
@@ -386,26 +377,28 @@ export function getLocalizedEducation(locale: AppLocale) {
   return PROFILE.education;
 }
 
-const EXPERIENCES_EN: ExperienceItem[] = [
-  {
-    id: "fairatmos-fullstack",
-    period: "Jul 2026 – Present",
-    company: "Fairatmos (PT Udara Untuk Semua)",
-    role: "Fullstack Developer",
+function localizePeriodToEn(period: string): string {
+  return period
+    .replace(/\bSekarang\b/g, "Present")
+    .replace(/\bMei\b/g, "May")
+    .replace(/\bAgu\b/g, "Aug")
+    .replace(/\bOkt\b/g, "Oct")
+    .replace(/\bDes\b/g, "Dec");
+}
+
+const EXPERIENCES_EN_PATCH: Record<
+  string,
+  Pick<ExperienceItem, "summary" | "highlights">
+> = {
+  "fairatmos-fullstack": {
     summary:
-      "Developing an AI marketing content generator, an automated document generation dashboard powered by AI agents, and Docker CI/CD pipelines.",
+      "Developing an AI marketing content generator and an automated document generation dashboard powered by AI agents.",
     highlights: [
       "Built an AI Marketing Content Generator with React, Vite, Hono, and PostgreSQL for LinkedIn posts & key visuals, including Google Analytics & LinkedIn Analytics integrations.",
       "Developed an AI Document Generator (TRD–FEG) in Django using reusable AI skills and agents with versioned templates, source validation, and DOCX export.",
-      "Updated GitHub Actions deployment workflows for per-service release validation while contributing to Python services and FOLU Carbon features.",
     ],
-    stack: ["React", "TypeScript", "Hono", "PostgreSQL", "Python", "Django", "Docker"],
   },
-  {
-    id: "fairatmos-frontend",
-    period: "Nov 2025 – Jun 2026",
-    company: "Fairatmos (PT Udara Untuk Semua)",
-    role: "Frontend Engineer – Web & Mobile",
+  "fairatmos-frontend": {
     summary:
       "Environmental data integration, automated project decks with Claude & MCP, and landing page redesign.",
     highlights: [
@@ -413,13 +406,8 @@ const EXPERIENCES_EN: ExperienceItem[] = [
       "Resolved raster-to-vector conversion issues in Google Earth Engine, reducing area calculation discrepancies from 50–100 ha to 0.1–1 ha.",
       "Collaborated on a Claude + MCP workflow that cut project deck preparation time from 3–5 days to 1–2 days.",
     ],
-    stack: ["Next.js", "TypeScript", "Python", "Flask", "Tailwind CSS", "Zustand"],
   },
-  {
-    id: "permana",
-    period: "Nov 2023 – Sep 2025",
-    company: "Permana Solutions (PT Permana Karya Teknologi)",
-    role: "Frontend Developer – Web & Mobile",
+  permana: {
     summary:
       "Built web dashboards and mobile applications for banking, veterinary clinic, education, and retail clients.",
     highlights: [
@@ -427,25 +415,27 @@ const EXPERIENCES_EN: ExperienceItem[] = [
       "Built the web dashboard and mobile interface for a banking Loan Origination System.",
       "Developed Jula (a web & mobile POS product published on Google Play) as well as an English learning platform.",
     ],
-    stack: ["Next.js", "React Native", "Expo", "TypeScript", "TanStack Query", "Tailwind CSS"],
   },
-  {
-    id: "sirclo",
-    period: "Apr 2022 – Oct 2023",
-    company: "SIRCLO (PT Linkar Niaga Solusindo)",
-    role: "Junior Software Engineer – Front End",
+  sirclo: {
     summary:
       "Maintained 10+ custom webstore templates and built merchant onboarding workflows.",
     highlights: [
       "Developed Cekatan and Quick Setup in the admin panel to streamline product listing and seller onboarding.",
       "Maintained 10+ storefront templates using an internal design system, Next.js, and GraphQL (Apollo Client).",
     ],
-    stack: ["Next.js", "TypeScript", "GraphQL", "Tailwind CSS", "SCSS"],
   },
-];
+};
 
 export function getLocalizedExperiences(locale: AppLocale): ExperienceItem[] {
-  return locale === "en" ? EXPERIENCES_EN : EXPERIENCES;
+  if (locale !== "en") return EXPERIENCES;
+  return EXPERIENCES.map((exp) => {
+    const patch = EXPERIENCES_EN_PATCH[exp.id];
+    return {
+      ...exp,
+      period: localizePeriodToEn(exp.period),
+      ...(patch ?? {}),
+    };
+  });
 }
 
 const PORTFOLIO_PROJECTS_EN_PATCH: Record<

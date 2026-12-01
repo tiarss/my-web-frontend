@@ -6,13 +6,14 @@
     "blog": "Blog",
     "contactCta": "Contact Me",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "language": "Language"
   },
   "hero": {
-    "headline": "Software for everyday life.",
-    "subtitle": "Started from frontend, grown into fullstack. I build clean, practical web apps, mobile apps, and AI systems with real-world impact.",
+    "headline": "Software built for real life.",
+    "subtitle": "I build clean, practical web apps, mobile apps, and AI systems with real-world impact.",
     "viewPortfolio": "View Portfolio",
-    "readWriting": "Read Writing",
+    "readWriting": "Read Articles",
     "currentRole": "Current Role",
     "active": "Active",
     "roleTitle": "Fullstack Developer",
@@ -21,7 +22,7 @@
   "about": {
     "eyebrow": "01 / Profile & Skills",
     "headline": "Started in frontend. Grown into fullstack.",
-    "p1": "I am a Fullstack Engineer with strong frontend roots and 4+ years of experience building web and mobile applications with React, Next.js, and TypeScript, alongside backends in Node.js, Go, and Python.",
+    "p1": "I am a Fullstack Developer with strong frontend roots and 4+ years of experience building web and mobile applications with React, Next.js, and TypeScript, alongside backends in Node.js, Go, and Python.",
     "p2": "My work spans AI products, environmental data integrations, end-to-end digital journaling, real-time monitoring dashboards, and accessibility applications.",
     "expLabel": "Experience",
     "expValue": "Years",
@@ -34,7 +35,7 @@
   },
   "portfolio": {
     "eyebrow": "02 / Portfolio",
-    "headline": "Portfolio & Projects.",
+    "headline": "Selected Work & Projects.",
     "subtitle": "From personal products and research collaborations to internal platforms across companies.",
     "filterFeatured": "Featured",
     "filterWork": "Work & Clients",
@@ -48,11 +49,11 @@
   },
   "experience": {
     "eyebrow": "03 / Experience",
-    "headline": "Experience that shaped how I build."
+    "headline": "Experience that shaped how I build products."
   },
   "writing": {
     "eyebrow": "04 / Writing",
-    "headline": "Notes & Writing.",
+    "headline": "Technical Notes & Essays.",
     "viewAll": "View all posts",
     "read": "Read"
   },
@@ -70,7 +71,7 @@
   },
   "contact": {
     "eyebrow": "05 / Let's Talk",
-    "headline": "Your next product starts with what you need.",
+    "headline": "Have a product or idea you want to build?",
     "subtitle": "Tell me about the product or system you want to build. Let's talk about how I can contribute."
   },
   "footer": {

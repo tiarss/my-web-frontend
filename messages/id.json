@@ -6,11 +6,12 @@
     "blog": "Blog",
     "contactCta": "Hubungi Saya",
     "openMenu": "Buka menu",
-    "closeMenu": "Tutup menu"
+    "closeMenu": "Tutup menu",
+    "language": "Bahasa"
   },
   "hero": {
     "headline": "Software untuk kehidupan sehari-hari.",
-    "subtitle": "Berawal dari frontend, berkembang hingga fullstack. Saya membangun aplikasi web, mobile, dan sistem AI yang rapi serta nyata manfaatnya.",
+    "subtitle": "Saya membangun aplikasi web, mobile, dan sistem AI yang rapi serta nyata manfaatnya.",
     "viewPortfolio": "Lihat Portofolio",
     "readWriting": "Baca Tulisan",
     "currentRole": "Peran Saat Ini",
@@ -21,7 +22,7 @@
   "about": {
     "eyebrow": "01 / Profil & Keahlian",
     "headline": "Berawal dari frontend. Berkembang hingga fullstack.",
-    "p1": "Saya adalah Fullstack Engineer dengan fondasi frontend yang kuat dan pengalaman lebih dari 4 tahun membangun aplikasi web dan mobile menggunakan React, Next.js, dan TypeScript, serta backend dengan Node.js, Go, dan Python.",
+    "p1": "Saya adalah Fullstack Developer dengan fondasi frontend yang kuat dan pengalaman lebih dari 4 tahun membangun aplikasi web dan mobile menggunakan React, Next.js, dan TypeScript, serta backend dengan Node.js, Go, dan Python.",
     "p2": "Proyek-proyek yang saya kerjakan mencakup produk AI, integrasi data lingkungan, jurnal digital end-to-end, dashboard monitoring real-time, hingga aplikasi aksesibilitas.",
     "expLabel": "Pengalaman",
     "expValue": "Tahun",
@@ -34,7 +35,7 @@
   },
   "portfolio": {
     "eyebrow": "02 / Portofolio",
-    "headline": "Portofolio & Proyek.",
+    "headline": "Proyek & Karya Pilihan.",
     "subtitle": "Mulai dari produk pribadi, kolaborasi riset, hingga platform internal di berbagai perusahaan.",
     "filterFeatured": "Pilihan",
     "filterWork": "Kantor & Klien",
@@ -48,11 +49,11 @@
   },
   "experience": {
     "eyebrow": "03 / Pengalaman",
-    "headline": "Pengalaman yang memperluas cara saya membangun."
+    "headline": "Pengalaman yang membentuk cara saya membangun produk."
   },
   "writing": {
     "eyebrow": "04 / Tulisan",
-    "headline": "Catatan & Tulisan.",
+    "headline": "Catatan Teknis & Refleksi.",
     "viewAll": "Lihat semua tulisan",
     "read": "Baca"
   },
@@ -70,7 +71,7 @@
   },
   "contact": {
     "eyebrow": "05 / Mari Berdiskusi",
-    "headline": "Produk berikutnya bermula dari kebutuhan Anda.",
+    "headline": "Punya ide atau produk yang ingin dibangun?",
     "subtitle": "Ceritakan produk atau sistem yang ingin Anda bangun. Mari bicarakan bagaimana saya bisa berkontribusi."
   },
   "footer": {
@@ -81,6 +82,6 @@
     "blogTitle": "Blog",
     "blogDescription": "Catatan teknis dan tulisan seputar rekayasa web, mobile, backend, dan AI.",
     "postNotFound": "Tulisan tidak ditemukan",
-    "projectNotFound": "Project tidak ditemukan"
+    "projectNotFound": "Proyek tidak ditemukan"
   }
 }

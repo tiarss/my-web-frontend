@@ -110,7 +110,7 @@ export function PublicHeader() {
         <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-md px-6 py-4 space-y-3 text-foreground">
           <div className="flex items-center justify-between pb-1">
             <span className="font-mono text-xs text-muted-foreground">
-              Language
+              {t("language")}
             </span>
             <LocaleSwitcher />
           </div>
